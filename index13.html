@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analysis Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .sentiment-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .analyze-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .analyze-btn:hover {
+            background-color: #218838;
+        }
+        .clear-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .clear-btn:hover {
+            background-color: #c82333;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+            word-wrap: break-word;
+        }
+        .positive {
+            color: #28a745;
+        }
+        .negative {
+            color: #dc3545;
+        }
+        .neutral {
+            color: #ffc107;
+        }
+        .error {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="sentiment-container">
+        <h1>AI Sentiment Analysis Tool</h1>
+        <textarea id="inputText" placeholder="Enter text to analyze (e.g., I love this product!)" rows="4" required></textarea>
+        <div>
+            <button class="analyze-btn" onclick="analyzeSentiment()">Analyze Sentiment</button>
+            <button class="clear-btn" onclick="clearFields()">Clear</button>
+        </div>
+        <div id="result">Result: </div>
+    </div>
+    <script>
+        // Mock sentiment analysis function (simulates API response)
+        function mockSentimentAnalysis(text) {
+            // Simple rule-based mock for demo (real-world would use an API or ML model)
+            const positiveWords = ['love', 'great', 'awesome', 'happy', 'excellent'];
+            const negativeWords = ['hate', 'bad', 'terrible', 'awful', 'disappointed'];
+            text = text.toLowerCase();
+
+            let score = 0;
+            for (let word of positiveWords) {
+                if (text.includes(word)) score += 0.3;
+            }
+            for (let word of negativeWords) {
+                if (text.includes(word)) score -= 0.3;
+            }
+
+            let sentiment;
+            if (score > 0.1) {
+                sentiment = 'Positive';
+            } else if (score < -0.1) {
+                sentiment = 'Negative';
+            } else {
+                sentiment = 'Neutral';
+            }
+
+            return {
+                sentiment: sentiment,
+                score: score.toFixed(2)
+            };
+        }
+
+        function analyzeSentiment() {
+            const text = document.getElementById('inputText').value;
+            const resultDiv = document.getElementById('result');
+
+            if (!text) {
+                resultDiv.textContent = 'Result: Please enter text';
+                resultDiv.className = 'error';
+                return;
+            }
+
+            // Simulate API call with mock function
+            const result = mockSentimentAnalysis(text);
+            resultDiv.textContent = `Result: Sentiment: ${result.sentiment} (Score: ${result.score})`;
+            resultDiv.className = result.sentiment.toLowerCase();
+        }
+
+        function clearFields() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('result').textContent = 'Result: ';
+            document.getElementById('result').className = '';
+        }
+    </script>
+</body>
+</html>

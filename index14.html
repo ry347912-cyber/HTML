@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .chatbot-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h1 {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .chat-window {
+            height: 300px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+        }
+        .chat-message {
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        .user-message {
+            background-color: #007bff;
+            color: white;
+            margin-left: 20%;
+            margin-right: 5px;
+            border-radius: 8px 8px 0 8px;
+        }
+        .bot-message {
+            background-color: #28a745;
+            color: white;
+            margin-right: 20%;
+            margin-left: 5px;
+            border-radius: 8px 8px 8px 0;
+        }
+        input {
+            width: calc(80% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .send-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .send-btn:hover {
+            background-color: #0056b3;
+        }
+        .clear-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .clear-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="chatbot-container">
+        <h1>AI Customer Support Chatbot</h1>
+        <div class="chat-window" id="chatWindow">
+            <div class="bot-message">Welcome! How can I assist you today?</div>
+        </div>
+        <input type="text" id="userInput" placeholder="Type your question..." onkeypress="if(event.key === 'Enter') sendMessage()">
+        <div>
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+            <button class="clear-btn" onclick="clearChat()">Clear</button>
+        </div>
+    </div>
+    <script>
+        function sendMessage() {
+            const userInput = document.getElementById('userInput').value.trim();
+            const chatWindow = document.getElementById('chatWindow');
+            
+            if (!userInput) return;
+
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-message user-message';
+            userMessage.textContent = userInput;
+            chatWindow.appendChild(userMessage);
+
+            // Get bot response
+            const botResponse = getBotResponse(userInput.toLowerCase());
+            const botMessage = document.createElement('div');
+            botMessage.className = 'chat-message bot-message';
+            botMessage.textContent = botResponse;
+            chatWindow.appendChild(botMessage);
+
+            // Clear input and scroll to bottom
+            document.getElementById('userInput').value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function getBotResponse(input) {
+            // Rule-based responses simulating AI chatbot
+            if (input.includes('product') || input.includes('item')) {
+                return 'We offer electronics, clothing, and accessories. Want details on any category?';
+            } else if (input.includes('shipping') || input.includes('delivery')) {
+                return 'Shipping takes 3-5 business days. Free delivery on orders over $50!';
+            } else if (input.includes('refund') || input.includes('return')) {
+                return 'Refunds are available within 30 days with a receipt. Need help with a return?';
+            } else if (input.includes('contact') || input.includes('support')) {
+                return 'Reach us at support@company.com or call 1-800-123-4567.';
+            } else {
+                return 'Sorry, I didn’t understand. Try asking about products, shipping, refunds, or contact info!';
+            }
+        }
+
+        function clearChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.innerHTML = '<div class="bot-message">Welcome! How can I assist you today?</div>';
+            document.getElementById('userInput').value = '';
+        }
+    </script>
+</body>

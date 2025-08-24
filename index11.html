@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Hash Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .hash-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        select {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .generate-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .generate-btn:hover {
+            background-color: #218838;
+        }
+        .copy-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .copy-btn:hover {
+            background-color: #0056b3;
+        }
+        .clear-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .clear-btn:hover {
+            background-color: #c82333;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="hash-container">
+        <h1>File Hash Generator</h1>
+        <textarea id="inputText" placeholder="Enter text to hash" rows="4" required></textarea>
+        <select id="hashType">
+            <option value="MD5">MD5</option>
+            <option value="SHA1">SHA-1</option>
+            <option value="SHA256">SHA-256</option>
+        </select>
+        <div>
+            <button class="generate-btn" onclick="generateHash()">Generate Hash</button>
+            <button class="copy-btn" onclick="copyHash()">Copy Hash</button>
+            <button class="clear-btn" onclick="clearFields()">Clear</button>
+        </div>
+        <div id="result">Hash: </div>
+    </div>
+    <script>
+        function generateHash() {
+            const text = document.getElementById('inputText').value;
+            const hashType = document.getElementById('hashType').value;
+            const resultDiv = document.getElementById('result');
+
+            if (!text) {
+                resultDiv.textContent = 'Hash: Please enter text';
+                return;
+            }
+
+            let hash;
+            switch (hashType) {
+                case 'MD5':
+                    hash = CryptoJS.MD5(text).toString();
+                    break;
+                case 'SHA1':
+                    hash = CryptoJS.SHA1(text).toString();
+                    break;
+                case 'SHA256':
+                    hash = CryptoJS.SHA256(text).toString();
+                    break;
+            }
+
+            resultDiv.textContent = `Hash (${hashType}): ${hash}`;
+        }
+
+        function copyHash() {
+            const resultText = document.getElementById('result').textContent;
+            const hash = resultText.split(': ')[1];
+            if (hash && hash !== 'Please enter text') {
+                navigator.clipboard.writeText(hash).then(() => {
+                    alert('Hash copied to clipboard!');
+                });
+            } else {
+                alert('No hash to copy!');
+            }
+        }
+
+        function clearFields() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('hashType').value = 'MD5';
+            document.getElementById('result').textContent = 'Hash: ';
+        }
+    </script>
+</body>
+</html>
